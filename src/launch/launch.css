@@ -1,0 +1,285 @@
+/* Launch, inside the app window. Keyframe-driven so WebKit/Orion never skips
+   the initial frame, then the purple field shrinks into the app icon. */
+
+.launch {
+  position: absolute;
+  inset: 0;
+  z-index: 5;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  cursor: default;
+}
+.launch.leaving { pointer-events: none; }
+
+.launch-backdrop {
+  position: absolute;
+  inset: 0;
+  background: var(--paper);
+  opacity: 1;
+  transition: opacity 380ms var(--easing) 160ms;
+}
+.launch.leaving .launch-backdrop { opacity: 0; }
+
+.launch-field {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  border-radius: 0;
+  overflow: hidden;
+  background: linear-gradient(180deg, var(--launch-field-top) 0%, var(--launch-field) 55%, var(--launch-field-end) 100%);
+  transition:
+    top 520ms cubic-bezier(0.22, 1, 0.36, 1),
+    left 520ms cubic-bezier(0.22, 1, 0.36, 1),
+    width 520ms cubic-bezier(0.22, 1, 0.36, 1),
+    height 520ms cubic-bezier(0.22, 1, 0.36, 1),
+    border-radius 520ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+.launch.leaving .launch-field {
+  top: calc(50% - 140px);
+  left: calc(50% - 28px);
+  width: 56px;
+  height: 56px;
+  border-radius: 13px;
+}
+
+.launch-final-icon {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+  transition: opacity 220ms var(--easing) 280ms;
+}
+.launch.leaving .launch-final-icon { opacity: 1; }
+
+.launch-paper {
+  position: absolute;
+  inset: 0;
+  background-image:
+    repeating-linear-gradient(0deg, var(--launch-line) 0 0.5px, transparent 0.5px 46px),
+    repeating-linear-gradient(90deg, var(--launch-line) 0 0.5px, transparent 0.5px 46px);
+  mask-image: radial-gradient(62% 62% at 50% 46%, transparent 28%, black 92%);
+  animation: l-fade 360ms var(--easing) both;
+  transition: opacity 180ms var(--easing);
+}
+.launch.leaving .launch-paper { opacity: 0; }
+
+.launch-decor {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  transition: opacity 180ms var(--easing);
+}
+.launch.leaving .launch-decor { opacity: 0; }
+
+.launch-ring {
+  position: absolute;
+  left: 50%;
+  top: 46%;
+  border-radius: 50%;
+  border: 0.5px solid var(--launch-line);
+}
+.launch-ring.r1 {
+  width: 320px;
+  height: 320px;
+  animation: l-ring 780ms var(--easing) 60ms both;
+}
+.launch-ring.r2 {
+  width: 480px;
+  height: 480px;
+  border-style: dashed;
+  animation: l-ring 860ms var(--easing) 160ms both;
+}
+
+.launch-card {
+  position: absolute;
+  border-radius: 12px;
+  border: 0.5px dashed var(--launch-line);
+}
+.launch-card.c1 { width: 190px; height: 108px; left: -38px; top: 52px; animation: l-card-a 720ms var(--easing) 100ms both; }
+.launch-card.c2 { width: 170px; height: 96px; right: -32px; bottom: 64px; animation: l-card-b 720ms var(--easing) 180ms both; }
+.launch-card.c3 { width: 136px; height: 80px; right: 54px; top: 44px; animation: l-card-c 720ms var(--easing) 240ms both; }
+
+.launch-stage {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 18px;
+  z-index: 1;
+  animation: l-stage 360ms var(--easing) both;
+}
+
+.launch-mark-wrap {
+  transform-origin: center center;
+  transition:
+    transform 520ms cubic-bezier(0.22, 1, 0.36, 1),
+    opacity 180ms var(--easing) 260ms;
+}
+.launch.leaving .launch-mark-wrap {
+  transform: translateY(-60px) scale(0.273);
+  opacity: 0;
+}
+
+/* --------------------------------------------------------------------- mark */
+
+.launch-logo {
+  width: 112px;
+  height: 154px;
+  display: block;
+  overflow: visible;
+}
+.launch-loop {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: l-loop-settle 680ms cubic-bezier(0.22, 1, 0.36, 1) 180ms both;
+}
+.launch-loop path {
+  fill: none;
+  stroke: var(--launch-ink);
+  stroke-width: 21.39;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+}
+.launch-loop path:nth-child(1) {
+  animation: l-draw 460ms cubic-bezier(0.22, 1, 0.36, 1) 140ms both;
+}
+.launch-loop path:nth-child(2) {
+  animation: l-draw 460ms cubic-bezier(0.22, 1, 0.36, 1) 360ms both;
+}
+.launch-tag {
+  fill: var(--launch-ink);
+  transform-box: fill-box;
+  transform-origin: 50% 38%;
+  animation: l-tag 520ms cubic-bezier(0.2, 0.9, 0.3, 1) 680ms both;
+}
+
+/* ------------------------------------------------------------------- word */
+
+.launch-word {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 7px;
+  transition: opacity 160ms var(--easing), transform 180ms var(--easing);
+}
+.launch.leaving .launch-word {
+  opacity: 0;
+  transform: translateY(8px);
+}
+.launch-word-mask {
+  overflow: hidden;
+  padding: 0 6px;
+}
+.launch-word h1 {
+  margin: 0;
+  font-size: 28px;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  color: var(--launch-ink);
+  animation: l-word 420ms var(--easing) 1040ms both;
+}
+
+.launch-rule {
+  display: block;
+  width: 68px;
+  height: 1px;
+  background: var(--launch-line);
+  transform-origin: center;
+  animation: l-rule 380ms var(--easing) 1220ms both;
+}
+
+.launch-word p {
+  margin: 0;
+  font-size: var(--size-small);
+  color: var(--launch-muted);
+  letter-spacing: 0.01em;
+  animation: l-sub 360ms var(--easing) 1320ms both;
+}
+
+.launch-skip {
+  position: absolute;
+  bottom: 22px;
+  font-family: var(--font-mono);
+  font-size: var(--size-mono);
+  color: var(--launch-muted);
+  border: 0.5px solid var(--launch-line);
+  border-radius: 20px;
+  padding: 4px 10px;
+  animation: l-fade 400ms var(--easing) 500ms both;
+  transition: opacity 160ms var(--easing);
+}
+.launch.leaving .launch-skip { opacity: 0; }
+
+@keyframes l-fade { from { opacity: 0; } to { opacity: 0.55; } }
+@keyframes l-ring {
+  from { opacity: 0; transform: translate(-50%, -50%) scale(0.84); }
+  to { opacity: 0.55; transform: translate(-50%, -50%) scale(1); }
+}
+@keyframes l-card-a {
+  from { opacity: 0; transform: rotate(-14deg) translateY(14px); }
+  to { opacity: 0.65; transform: rotate(-10deg) translateY(0); }
+}
+@keyframes l-card-b {
+  from { opacity: 0; transform: rotate(11deg) translateY(14px); }
+  to { opacity: 0.65; transform: rotate(7deg) translateY(0); }
+}
+@keyframes l-card-c {
+  from { opacity: 0; transform: rotate(-8deg) translateY(-10px); }
+  to { opacity: 0.45; transform: rotate(-5deg) translateY(0); }
+}
+@keyframes l-stage {
+  from { opacity: 0; transform: scale(0.97) translateY(6px); }
+  to { opacity: 1; transform: none; }
+}
+@keyframes l-draw {
+  from { stroke-dashoffset: 1; }
+  to { stroke-dashoffset: 0; }
+}
+@keyframes l-loop-settle {
+  0% { transform: scale(0.96); }
+  65% { transform: scale(1.03); }
+  100% { transform: scale(1); }
+}
+@keyframes l-tag {
+  0% { opacity: 0; transform: rotate(-4deg) scale(0.92); }
+  65% { opacity: 1; transform: rotate(0.8deg) scale(1.02); }
+  100% { opacity: 1; transform: rotate(0deg) scale(1); }
+}
+@keyframes l-word {
+  from { transform: translateY(115%); }
+  to { transform: translateY(0); }
+}
+@keyframes l-rule {
+  from { transform: scaleX(0); opacity: 0; }
+  to { transform: scaleX(1); opacity: 1; }
+}
+@keyframes l-sub {
+  from { opacity: 0; transform: translateY(5px); }
+  to { opacity: 1; transform: none; }
+}
+
+.launch-quiet .launch-paper,
+.launch-quiet .launch-ring,
+.launch-quiet .launch-card,
+.launch-quiet .launch-stage,
+.launch-quiet .launch-loop,
+.launch-quiet .launch-loop path,
+.launch-quiet .launch-tag,
+.launch-quiet .launch-word h1,
+.launch-quiet .launch-rule,
+.launch-quiet .launch-word p {
+  animation: none !important;
+  opacity: 1;
+  transform: none;
+  stroke-dashoffset: 0;
+}
+.launch-quiet .launch-paper { opacity: 0.45; }
+.launch-quiet .launch-ring,
+.launch-quiet .launch-card { opacity: 0.45; }
+.launch-quiet .launch-logo { width: 88px; height: 121px; }

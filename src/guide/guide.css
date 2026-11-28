@@ -1,0 +1,51 @@
+/* Guided tour. Four scrim bands leave a real hole; no overlay shadows. */
+
+.guide { position: fixed; inset: 0; z-index: 4000; pointer-events: none; }
+.guide-scrim { position: fixed; background: var(--guide-scrim); pointer-events: none; }
+
+.guide-hole {
+  position: fixed;
+  border-radius: 9px;
+  border: 2px solid var(--guide-ring);
+  pointer-events: none;
+}
+
+.guide-pointer {
+  position: fixed;
+  z-index: 4001;
+  pointer-events: none;
+  display: block;
+  animation: guide-nudge 1.6s var(--easing) 2;
+}
+@keyframes guide-nudge {
+  0%, 100% { transform: translate(0, 0); }
+  45% { transform: translate(4px, 5px); }
+}
+
+.guide-card {
+  position: fixed;
+  z-index: 4002;
+  pointer-events: auto;
+  padding: 15px 16px 13px;
+  border-radius: var(--radius-floating);
+  background: var(--surface);
+  border: 0.5px solid var(--hairline);
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+.guide-count {
+  font-family: var(--font-mono);
+  font-size: var(--size-mono);
+  color: var(--brand-600);
+}
+.guide-card h3 { margin: 0; font-size: var(--size-heading); font-weight: 600; letter-spacing: -0.01em; }
+.guide-card p { margin: 0; font-size: var(--size-small); line-height: 17px; color: var(--ink-secondary); }
+.guide-actions {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-top: 8px;
+}
+.guide-next { display: flex; gap: 6px; }

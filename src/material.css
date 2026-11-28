@@ -1,0 +1,181 @@
+/* Material recipes are implemented here once. Every value is tagged in
+   references/material.md as a starting value or measured from a reference file.
+   No box-shadow or backdrop-filter may be written anywhere else. */
+
+/* ---------- desktop ---------- */
+
+.wallpaper-material {
+  background-color: var(--wallpaper-base);
+  background-image: url("/assets/wallpaper.jpg");
+  background-size: cover;
+  background-position: center 62%;
+}
+
+.menubar-material {
+  background: var(--mb-veil);
+  backdrop-filter: blur(24px) saturate(1.6);
+  -webkit-backdrop-filter: blur(24px) saturate(1.6);
+  border-bottom: 0.5px solid var(--mb-rule);
+}
+
+.dock-material {
+  background: var(--dock-glass);
+  border: 0.5px solid var(--dock-edge);
+  backdrop-filter: blur(30px) saturate(1.8) brightness(1.06);
+  -webkit-backdrop-filter: blur(30px) saturate(1.8) brightness(1.06);
+  box-shadow:
+    0 6px 18px -4px var(--dock-shadow),
+    0 18px 40px -12px var(--dock-shadow),
+    inset 0 1px 0 rgba(255, 255, 255, 0.34);
+}
+
+.app-icon-material {
+  box-shadow:
+    0 0 0 0.5px rgba(0, 0, 0, 0.22),
+    0 3px 6px -1px rgba(0, 0, 0, 0.34),
+    0 10px 18px -8px rgba(0, 0, 0, 0.34);
+}
+
+.dock-hole-material {
+  box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.28);
+}
+
+/* ---------- windows ---------- */
+
+.win-material {
+  background: var(--surface);
+  border: 0.5px solid var(--win-edge);
+  box-shadow:
+    0 0 0 0.5px rgba(255, 255, 255, 0.10),
+    0 2px 6px -1px var(--win-shadow-1),
+    0 12px 28px -6px var(--win-shadow-2),
+    0 40px 80px -20px var(--win-shadow-3);
+}
+
+.win-material.inactive {
+  box-shadow:
+    0 0 0 0.5px rgba(0, 0, 0, 0.18),
+    0 8px 20px -6px rgba(0, 0, 0, 0.22),
+    0 24px 48px -18px rgba(0, 0, 0, 0.22);
+}
+
+.titlebar-material {
+  background: var(--win-titlebar);
+  background-image: linear-gradient(180deg, var(--win-sheen), transparent 60%);
+  border-bottom: 0.5px solid var(--hairline);
+}
+
+.titlebar-material.inactive {
+  background: var(--win-titlebar-inactive);
+}
+
+.sidebar-material {
+  background: rgba(246, 246, 247, 0.72);
+  backdrop-filter: blur(24px) saturate(1.5);
+  -webkit-backdrop-filter: blur(24px) saturate(1.5);
+}
+
+.toolbar-material {
+  background: rgba(250, 250, 251, 0.82);
+  backdrop-filter: blur(24px) saturate(1.4);
+  -webkit-backdrop-filter: blur(24px) saturate(1.4);
+  border-bottom: 0.5px solid var(--hairline-light);
+}
+
+.popover-material {
+  background: rgba(250, 250, 251, 0.86);
+  border: 0.5px solid var(--hairline);
+  backdrop-filter: blur(30px) saturate(1.8);
+  -webkit-backdrop-filter: blur(30px) saturate(1.8);
+  box-shadow:
+    0 0 0 0.5px rgba(0, 0, 0, 0.10),
+    0 6px 14px -4px var(--shadow-2-color),
+    0 18px 40px -12px var(--shadow-1-color);
+}
+
+/* ---------- app surfaces ---------- */
+
+.panel-material {
+  background: var(--surface);
+  border: 0.5px solid var(--hairline);
+  box-shadow:
+    0 1px 2px 0 var(--shadow-1-color),
+    0 8px 24px 0 var(--shadow-2-color),
+    0 24px 48px 0 var(--shadow-3-color),
+    inset 0 1px 0 0 var(--highlight-color);
+}
+
+.arrival-material {
+  background: linear-gradient(to bottom, var(--bar-dark), var(--bar-dark-end));
+  border: 0.5px solid var(--bar-edge-color);
+  box-shadow:
+    0 8px 24px 0 var(--bar-shadow-color),
+    inset 0 1px 0 0 var(--bar-highlight-color);
+}
+
+.origin-material {
+  background: var(--brand-50);
+  border: 0.5px solid var(--brand-100);
+}
+
+.tile-material {
+  background: var(--tile-white);
+  border: 0.5px solid var(--hairline);
+  box-shadow: 0 1px 2px 0 var(--contact-shadow-color);
+}
+
+.selection-material {
+  background: var(--brand-50);
+  color: var(--brand-600);
+}
+
+.focus-material:focus-visible {
+  outline: 2px solid var(--brand-500);
+  outline-offset: 2px;
+}
+
+.dim-material {
+  background: var(--dim-color);
+}
+
+.toast-material {
+  box-shadow:
+    0 12px 32px -8px var(--shadow-2-color),
+    0 2px 6px -1px var(--shadow-1-color);
+}
+
+.sheet-material {
+  background: var(--surface);
+  border: 0.5px solid var(--win-edge);
+  box-shadow:
+    0 0 0 0.5px rgba(0, 0, 0, 0.10),
+    0 10px 24px -6px var(--win-shadow-1),
+    0 30px 70px -18px var(--win-shadow-3);
+}
+
+.scrim-material {
+  background: var(--sheet-scrim);
+  backdrop-filter: blur(2px);
+  -webkit-backdrop-filter: blur(2px);
+}
+
+.spotlight-material {
+  background: rgba(252, 252, 253, 0.97);
+  border: 0.5px solid rgba(255, 255, 255, 0.55);
+  backdrop-filter: blur(40px) saturate(1.8);
+  -webkit-backdrop-filter: blur(40px) saturate(1.8);
+  box-shadow:
+    0 0 0 0.5px rgba(0, 0, 0, 0.14),
+    0 10px 30px -6px rgba(0, 0, 0, 0.30),
+    0 44px 90px -20px rgba(0, 0, 0, 0.40);
+}
+
+.vibrancy-material {
+  backdrop-filter: blur(24px) saturate(1.4);
+  -webkit-backdrop-filter: blur(24px) saturate(1.4);
+}
+
+.blur-material {
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+}

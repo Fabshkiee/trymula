@@ -1,0 +1,201 @@
+/* All raw colour, size, space, radius and duration values live here. */
+:root {
+  --font-sans: -apple-system, BlinkMacSystemFont, "SF Pro Text", Inter, sans-serif;
+  --font-mono: ui-monospace, Menlo, monospace;
+  --font-display: ui-serif, "New York", Georgia, "Times New Roman", serif;
+
+  --canvas: #F6F6F6;
+  --surface: #FFFFFF;
+  --surface-sunken: #F1F1F3;
+  --surface-pressed: #E9E9E9;
+  --ink: #1A1A1A;
+  --ink-secondary: #66666B;
+  --ink-muted: #8A8F98;
+  --ink-disabled: #696E76;
+  --hairline: #D5D5D9;
+  --hairline-light: #E7E7E7;
+  --black-button: #0B0B0C;
+  --black-button-hover: #2A2A2C;
+  --black-button-pressed: #444446;
+  --verified: #357F42;
+  --needs-review: #A66200;
+  --danger: #C0392B;
+  --danger-hover: #FBF2F1;
+  --danger-pressed: #F6E5E3;
+  --bar-dark: #141412;
+  --bar-dark-end: #1F1F1D;
+  --tile-white: #FFFFFF;
+
+  --brand-50: #F4F2FB;
+  --brand-100: #E7E1F6;
+  --brand-200: #CCC0EC;
+  --brand-300: #AC97E0;
+  --brand-400: #896CD3;
+  --brand-500: #7958CD;
+  --brand-600: #6A4DB4;
+  --brand-700: #573F94;
+  --brand-800: #433071;
+  --brand-900: #2E214E;
+
+  --slack: #4A154B;
+  --gmail: #EA4335;
+  --drive: #0F9D58;
+  --chrome: #4285F4;
+  --safari: #16A1EF;
+  --notion: #1A1A1A;
+  --whatsapp: #25D366;
+  --line: #06C755;
+
+  /* Menu bar. Dark ink because the wallpaper behind it is dark blue. */
+  --mb-height: 26px;
+  --mb-ink: #FFFFFF;
+  --mb-ink-dim: rgba(255, 255, 255, 0.74);
+  --mb-ink-faint: rgba(255, 255, 255, 0.42);
+  --mb-hover: rgba(255, 255, 255, 0.18);
+  --mb-veil: rgba(12, 16, 28, 0.18);
+  --mb-rule: rgba(255, 255, 255, 0.14);
+  --mb-ink-shadow: 0 0 3px rgba(0, 0, 0, 0.35);
+
+  --wallpaper-base: #2D4A73;
+
+  /* Dock app icon art. Only the dock uses these. */
+  --finder-1: #46B4F2;
+  --finder-2: #1573F2;
+  --finder-3: #0B4FD0;
+  --finder-face: #FFFFFF;
+  --mail-1: #3EC1FD;
+  --mail-2: #0A5FDB;
+  --trash-1: #EDEEF1;
+  --trash-2: #C7C9D1;
+  --trash-3: #9CA0AA;
+  --apple-ink: #F4F5F7;
+  --status-ink: #FFFFFF;
+
+  /* Dock */
+  --dock-size: 54px;
+  --dock-gap: 6px;
+  --dock-pad: 7px;
+  --dock-bottom: 6px;
+  --dock-glass: rgba(255, 255, 255, 0.26);
+  --dock-edge: rgba(255, 255, 255, 0.38);
+  --dock-shadow: rgba(0, 0, 0, 0.35);
+  --dock-icon-radius: 23%;
+
+  /* Windows */
+  --win-shadow-1: rgba(0, 0, 0, 0.28);
+  --win-shadow-2: rgba(0, 0, 0, 0.30);
+  --win-shadow-3: rgba(0, 0, 0, 0.34);
+  --win-edge: rgba(0, 0, 0, 0.26);
+  --win-titlebar: #ECECEE;
+  --win-titlebar-inactive: #F6F6F6;
+  --win-title-ink: #3D3D42;
+  --win-sheen: rgba(255, 255, 255, 0.55);
+
+  /* Traffic lights */
+  --tl-close: #FF5F57;
+  --tl-min: #FEBC2E;
+  --tl-zoom: #28C840;
+  --tl-off: #D3D3D6;
+
+  /* App metrics (macOS, not the 1100px web layout) */
+  --app-sidebar: 214px;
+  --app-toolbar: 52px;
+  --app-row: 30px;
+  --app-nav-row: 28px;
+  --sheet-scrim: rgba(0, 0, 0, 0.16);
+  --segmented-fill: rgba(0, 0, 0, 0.06);
+  --segmented-active: #FFFFFF;
+
+  --shadow-1-color: rgba(0, 0, 0, 0.08);
+  --shadow-2-color: rgba(0, 0, 0, 0.12);
+  --shadow-3-color: rgba(0, 0, 0, 0.06);
+  --highlight-color: rgba(255, 255, 255, 0.70);
+  --bar-shadow-color: rgba(121, 88, 205, 0.22);
+  --bar-edge-color: rgba(255, 255, 255, 0.14);
+  --bar-highlight-color: rgba(255, 255, 255, 0.10);
+  --contact-shadow-color: rgba(0, 0, 0, 0.16);
+  --dim-color: rgba(0, 0, 0, 0.24);
+
+  --size-display: 56px;
+  --size-title: 22px;
+  --size-heading: 15px;
+  --size-body: 13px;
+  --size-small: 12px;
+  --size-button: 12px;
+  --size-mono: 11px;
+  --line-display: 56px;
+  --line-title: 28px;
+  --line-heading: 20px;
+  --line-body: 20px;
+  --line-provenance: 16px;
+  --line-button: 16px;
+  --line-mono: 14px;
+
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-6: 24px;
+  --space-8: 32px;
+  --row-height: 44px;
+  --sidebar-row-height: 28px;
+  --sidebar-width: 200px;
+  --titlebar-height: 38px;
+  --menubar-height: 26px;
+  --panel-padding: 16px;
+  --group-gap: 16px;
+  --row-gap: 4px;
+  --label-column: 22px;
+
+  --radius-control: 7px;
+  --radius-floating: 10px;
+  --radius-window: 12px;
+  --radius-bar: 20px;
+  --radius-tile: 4px;
+
+  --button-height: 30px;
+
+  --duration-state: 120ms;
+  --duration-screen: 200ms;
+  --duration-panel: 200ms;
+  --duration-toast: 4000ms;
+  --easing: cubic-bezier(0.2, 0, 0, 1);
+
+  /* Paper, cards and washes. */
+  --paper: #FAF9F7;
+  --paper-deep: #F2F0EB;
+  --paper-line: rgba(26, 22, 40, 0.055);
+  --paper-edge: #E6E2D9;
+  --card-tint: #F6F4FD;
+  --verified-wash: #EDF5EE;
+  --review-wash: #FBF3E4;
+  --danger-wash: #FBF2F1;
+  --danger-border: #E8CBC6;
+  --folder-chip: #F0EBFA;
+
+  /* Launch. Same purple as the app icon so Launch shrinks seamlessly into it. */
+  --launch-field: #7958CD;
+  --launch-field-top: #896CD3;
+  --launch-field-end: #573F94;
+  --launch-ink: #FFFFFF;
+  --launch-muted: rgba(255, 255, 255, 0.78);
+  --launch-line: rgba(255, 255, 255, 0.24);
+  --launch-fill: rgba(255, 255, 255, 0.08);
+  --launch-shadow: rgba(46, 33, 78, 0.35);
+
+  /* Guide. */
+  --guide-scrim: rgba(18, 12, 34, 0.52);
+  --guide-ring: rgba(246, 241, 255, 0.92);
+
+  --radius-card: 12px;
+  --size-stat: 27px;
+
+  /* File kinds in Finder. One hue per kind, used on the glyph only. */
+  --file-doc: #3D6BB3;
+  --file-sheet: #2F7D4F;
+  --file-image: #8A4FB5;
+  --file-archive: #8A6A3C;
+  --file-disk: #5E6470;
+  --file-audio: #B0563F;
+  --file-code: #4A5568;
+}

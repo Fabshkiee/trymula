@@ -1,0 +1,24 @@
+{
+  "name": "mula-proto",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite --host 127.0.0.1 --port 4173",
+    "build": "tsc -b && vite build",
+    "check": "node scripts/check.mjs"
+  },
+  "dependencies": {
+    "motion": "^12.23.12",
+    "pulsoicon-react": "^6.2.0",
+    "react": "^19.1.1",
+    "react-dom": "^19.1.1"
+  },
+  "devDependencies": {
+    "@types/react": "^19.1.10",
+    "@types/react-dom": "^19.1.7",
+    "simple-icons": "^15.15.0",
+    "typescript": "^5.9.2",
+    "vite": "^7.1.7"
+  }
+}
